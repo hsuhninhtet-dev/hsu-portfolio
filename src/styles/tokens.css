@@ -1,0 +1,101 @@
+/* ============================================================================
+   DESIGN TOKENS — the "Soft Creative" design system.
+   Palette: lavender #DCD2F5 · cream #FAF8F3 · purple #9B85C5 ·
+            charcoal #292633 · pink #EBCBD8
+   ========================================================================== */
+
+:root {
+  /* brand palette (constant across themes) */
+  --c-lavender: #DCD2F5;
+  --c-cream: #FAF8F3;
+  --c-purple: #9B85C5;
+  --c-charcoal: #292633;
+  --c-pink: #EBCBD8;
+
+  /* semantic — light theme (default) */
+  --bg: #FAF8F3;
+  --bg-alt: #F2EEE6;
+  --surface: #FFFFFF;
+  --ink: #292633;
+  --ink-2: #5D5768;
+  --ink-3: #8E8798;
+  --primary: #9B85C5;
+  --primary-ink: #6C5799; /* AA-safe purple for text on light backgrounds */
+  --primary-hover: #8A6FBF;
+  --secondary: #9B85C5;
+  --accent-pink: #C77FA0;
+  --border: rgba(41, 38, 51, 0.12);
+  --border-strong: rgba(41, 38, 51, 0.22);
+  --btn-bg: #6C5799;
+  --btn-ink: #FFFFFF;
+  --btn-bg-hover: #5B4885;
+  --tint-lavender: #EFEBF8;
+  --tint-pink: #F8ECF1;
+  --tint-cream: #F5F0E4;
+  --tint-purple: #EFEAF6;
+  --tint-blue: #EBEEF6;
+  --shadow-sm: 0 2px 10px rgba(41, 38, 51, 0.05);
+  --shadow-md: 0 14px 34px rgba(41, 38, 51, 0.09);
+  --shadow-lg: 0 28px 64px rgba(41, 38, 51, 0.13);
+  --code-bg: #2B2837;
+  --code-ink: #EAE5F3;
+  --ok: #4E9668;
+  --err: #C76B7E;
+
+  /* type */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Karla', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* layout & motion */
+  --container: 1100px;
+  --nav-h: 74px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+  --ease: cubic-bezier(0.22, 0.8, 0.32, 1);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  /* Dark Lavender — the portfolio's primary identity */
+  --bg: #292633;
+  --bg-alt: #252230;
+  --surface: #343044;
+  --surface-2: #3A3550;
+  --ink: #FAF8F3;
+  --ink-2: #BDB5C9;
+  --ink-3: #8F889D;
+  --primary: #DCD2F5;
+  --primary-ink: #DCD2F5;
+  --primary-hover: #E6DFF9;
+  --secondary: #9B85C5;
+  --accent-pink: #E2AFC5;
+  --border: rgba(250, 248, 243, 0.13);
+  --border-strong: rgba(250, 248, 243, 0.28);
+  --btn-bg: #DCD2F5;
+  --btn-ink: #292633;
+  --btn-bg-hover: #E6DFF9;
+  --tint-lavender: rgba(220, 210, 245, 0.13);
+  --tint-pink: rgba(235, 203, 216, 0.13);
+  --tint-cream: rgba(250, 248, 243, 0.07);
+  --tint-purple: rgba(155, 133, 197, 0.16);
+  --tint-blue: rgba(169, 184, 220, 0.13);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.45);
+  --code-bg: #222029;
+  --code-ink: #E4DFF0;
+  --ok: #7FC79A;
+  --err: #E08B9C;
+
+  color-scheme: dark;
+}
+
+/* multilingual fallbacks (Burmese / Japanese) */
+:root {
+  --font-display: 'Fraunces', Georgia, 'Noto Serif JP', 'Yu Mincho', serif;
+  --font-body: 'Karla', 'Noto Sans Myanmar', 'Myanmar Text', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Segoe UI', system-ui, sans-serif;
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hsu Hnin Htet · Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Hsu Hnin Htet — Web Developer with 3+ years of experience in Mandalay, Myanmar. React, JavaScript, Node.js, MobX. ESG and sustainability platforms. Open to international opportunities."
+    />
+    <meta property="og:title" content="Hsu Hnin Htet · Web Developer" />
+    <meta
+      property="og:description"
+      content="Web Developer with 3+ years of experience building web applications and interactive user interfaces. Open to international opportunities, especially in Japan."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#292633" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Karla:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      // Dark Lavender is this portfolio's default look.
+      (function () {
+        try {
+          var t = localStorage.getItem('hh-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = 'dark';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

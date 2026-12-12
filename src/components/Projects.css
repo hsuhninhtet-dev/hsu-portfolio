@@ -1,0 +1,417 @@
+/* ============================================================================
+   PROJECTS — alternating rounded cards with real product screenshots
+   ========================================================================== */
+
+.projects__list {
+  margin-top: 54px;
+  display: grid;
+  gap: 36px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: clip;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project:nth-of-type(even) .project__media {
+  order: 2;
+}
+
+.project:nth-of-type(even) .project__info {
+  order: 1;
+}
+
+@media (max-width: 920px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project:nth-of-type(even) .project__media,
+  .project:nth-of-type(even) .project__info {
+    order: 0;
+  }
+}
+
+/* -- media panel --------------------------------------------------------------- */
+.project__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* center the browser+work group — leftover space reads as padding, not a gap */
+  padding: clamp(18px, 2.5vw, 30px);
+  min-height: 300px;
+  background: var(--media-tint);
+  overflow: clip;
+}
+
+.project__media::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: var(--media-glow);
+  filter: blur(46px);
+  opacity: 0.9;
+}
+
+.p--lavender {
+  --media-tint: #efebf8;
+  --media-glow: #dcd2f5;
+}
+
+.p--pink {
+  --media-tint: #f8ecf1;
+  --media-glow: #ebcbd8;
+}
+
+.p--blue {
+  --media-tint: #eceff6;
+  --media-glow: #c9d4ea;
+}
+
+.p--cream {
+  --media-tint: #f4efdf;
+  --media-glow: #e3d9bc;
+}
+
+[data-theme='dark'] .p--lavender {
+  --media-tint: #343043;
+  --media-glow: #574e77;
+}
+
+[data-theme='dark'] .p--pink {
+  --media-tint: #3b3240;
+  --media-glow: #6d5263;
+}
+
+[data-theme='dark'] .p--blue {
+  --media-tint: #323447;
+  --media-glow: #4a5473;
+}
+
+[data-theme='dark'] .p--cream {
+  --media-tint: #37342c;
+  --media-glow: #5c563c;
+}
+
+/* -- browser window — sized to each screenshot's real aspect ratio ----------- */
+.browser {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: clip;
+  box-shadow: 0 26px 54px -18px rgba(41, 38, 51, 0.28);
+  transition: transform 0.45s var(--ease);
+}
+
+.project:hover .browser {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  flex: none;
+}
+
+.browser__body {
+  position: relative;
+  aspect-ratio: 2.2; /* fallback — exact ratio set per project below */
+}
+
+.browser__dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.browser__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.browser__dots i:nth-child(1) {
+  background: #e58c8c;
+}
+
+.browser__dots i:nth-child(2) {
+  background: #e5c07b;
+}
+
+.browser__dots i:nth-child(3) {
+  background: #8fbf9a;
+}
+
+.browser__url {
+  flex: 1;
+  max-width: 200px;
+  margin-inline: auto;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* screenshot fills the body — FIT (contain), never crop */
+.browser__body svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.project-screenshot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Body sized to each screenshot's REAL dimensions — the image fills both
+   width and height (contain has nothing left to letterbox).
+   Letterbox color still matches in case the SVG mockup is used. */
+.project:nth-of-type(1) .browser__body {
+  aspect-ratio: 1916 / 863; /* NxMap */
+  background: #0e1333;
+}
+
+.project:nth-of-type(2) .browser__body {
+  aspect-ratio: 1918 / 846; /* NxStart */
+  background: #0a1526;
+}
+
+.project:nth-of-type(3) .browser__body {
+  aspect-ratio: 593 / 207; /* Blue Onion */
+  background: #ffffff;
+}
+
+.project:nth-of-type(4) .browser__body {
+  aspect-ratio: 1917 / 831; /* NxPlan */
+  background: #101512;
+}
+
+/* -- info panel ------------------------------------------------------------------ */
+.project__info {
+  position: relative;
+  padding: clamp(28px, 4vw, 46px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+}
+
+.project__name {
+  margin-top: 12px;
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+}
+
+.project__category {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+}
+
+.project__meta {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.project__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  background: var(--tint-lavender);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+}
+
+.project__role .icon {
+  color: var(--primary-ink);
+}
+
+.project__period {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+  background: var(--tint-lavender);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.project__desc {
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+
+/* -- work panel (fills the space under the screenshot) ----------------------- */
+.project__work {
+  position: relative;
+  margin-top: 20px;
+  width: 100%;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px 20px;
+  backdrop-filter: blur(6px);
+}
+
+.project__work .project__contrib-label {
+  margin-top: 0;
+}
+
+.project__work .project__contrib--grid {
+  gap: 12px 18px;
+}
+
+.project__work .project__contrib li {
+  font-size: 0.88rem;
+}
+
+.project__stack {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Platform highlights — fills the space under the tech chips */
+.project__highlights {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.project__highlights-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.project__highlights-list {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project__highlights-list li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+}
+
+.project__contrib-label {
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.project__contrib {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.project__contrib li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.93rem;
+  color: var(--ink-2);
+}
+
+.project__contrib .icon {
+  color: var(--primary-ink);
+  margin-top: 0.25em;
+}
+
+/* Detailed cards (NxMap, NxStart): contributions flow in two columns
+   on wide screens and collapse to one column on small screens. */
+.project__contrib--grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px 22px;
+}
+
+.project__contrib--grid li {
+  align-items: flex-start;
+  font-size: 0.9rem;
+}
+
+.project__links {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+

@@ -1,0 +1,273 @@
+/* ============================================================================
+   EXPERIENCE — chronological timeline (rail + dots) where each entry card
+   presents its responsibilities as a numbered step-by-step grid
+   ========================================================================== */
+
+.exp-rows {
+  margin-top: 48px;
+  position: relative;
+  padding-left: 56px;
+  display: grid;
+  gap: 34px;
+}
+
+/* the timeline rail */
+.exp-rows::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 40px;
+  bottom: 30px;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.exp-row {
+  position: relative;
+}
+
+/* timeline dot for each entry */
+.exp-row::after {
+  content: '';
+  position: absolute;
+  left: -56px;
+  top: 36px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+/* green highlight for the current role */
+.exp-row--current::after {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(94, 158, 122, 0.25);
+}
+
+/* -- entry card ----------------------------------------------------------- */
+.exp-card {
+  position: relative;
+  overflow: clip;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px 30px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: -44px;
+  right: -44px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--tint-lavender);
+}
+
+.exp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.exp-card__head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.exp-card__role {
+  font-size: 1.5rem;
+}
+
+.exp-card__company {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.exp-card__company .icon {
+  color: var(--primary-ink);
+}
+
+.exp-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.exp-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-ink);
+  background: var(--tint-lavender);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.exp-card__period .pulse-dot {
+  width: 7px;
+  height: 7px;
+}
+
+.exp-card__flag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* Dashed outline marks entries that still need real details */
+.exp-card--placeholder {
+  border-style: dashed;
+}
+
+/* -- numbered responsibilities --------------------------------------------- */
+.exp-card__label {
+  position: relative;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.exp-card__steps {
+  position: relative;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px 26px;
+}
+
+.exp-card__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.exp-card__step-num {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--primary-ink);
+  background: var(--tint-lavender);
+  border: 1.5px solid var(--primary);
+  transition: background-color 0.25s, color 0.25s, transform 0.25s var(--ease);
+}
+
+.exp-card__step:hover .exp-card__step-num {
+  background: var(--primary);
+  color: var(--btn-ink);
+  transform: scale(1.08);
+}
+
+.exp-card__step-text {
+  margin-top: 4px;
+  font-size: 0.93rem;
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+
+.exp-card__step:hover .exp-card__step-text {
+  color: var(--ink);
+}
+
+/* -- stack + note ----------------------------------------------------------- */
+.exp-card__stack {
+  position: relative;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exp-card__note {
+  position: relative;
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.exp-card__note .icon {
+  color: var(--primary-ink);
+  margin-top: 2px;
+  flex: none;
+}
+
+/* -- responsive -------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .exp-rows {
+    padding-left: 40px;
+    gap: 26px;
+  }
+
+  .exp-rows::before {
+    left: 9px;
+  }
+
+  .exp-row::after {
+    left: -41px;
+    top: 32px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .exp-card {
+    padding: 24px 20px 20px;
+  }
+
+  .exp-card__role {
+    font-size: 1.3rem;
+  }
+
+  .exp-card__steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+

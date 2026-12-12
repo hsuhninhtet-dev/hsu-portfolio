@@ -1,0 +1,141 @@
+/* ============================================================================
+   SKILLS — category cards with tinted icon tiles and chip lists
+   ========================================================================== */
+
+.skills__grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+/* AI-Assisted Development + Coursework — one row, two cards side by side */
+.skills__extra {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 719px) {
+  .skills__extra {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill-card {
+  position: relative;
+  overflow: clip;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: -46px;
+  right: -46px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--card-tint);
+  opacity: 0.9;
+  transition: transform 0.45s var(--ease);
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.skill-card:hover::before {
+  transform: scale(1.25);
+}
+
+.skill-card--lavender {
+  --card-tint: var(--tint-lavender);
+}
+
+.skill-card--pink {
+  --card-tint: var(--tint-pink);
+}
+
+.skill-card--purple {
+  --card-tint: var(--tint-purple);
+}
+
+.skill-card--cream {
+  --card-tint: var(--tint-cream);
+}
+
+.skill-card--blue {
+  --card-tint: var(--tint-blue);
+}
+
+.skill-card--learning {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.skill-card--learning:hover {
+  background: var(--surface);
+}
+
+.skill-card__icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--card-tint);
+  color: var(--primary-ink);
+}
+
+/* Blue icon tile — used by the Currently Learning card */
+.skill-card__icon--blue,
+.skill-card--blue .skill-card__icon {
+  background: var(--tint-blue);
+  color: #5b6e9e;
+}
+
+[data-theme='dark'] .skill-card__icon--blue,
+[data-theme='dark'] .skill-card--blue .skill-card__icon {
+  color: #a9b8dc;
+}
+
+.skill-card__title {
+  position: relative;
+  margin-top: 18px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0;
+}
+
+.skill-card__top {
+  position: relative;
+}
+
+.skill-card__blurb {
+  position: relative;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.skill-card__list {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Unified band styles removed — all groups render as regular
+   skill cards in the grid above (8 cards → clean 4×2 at desktop). */
