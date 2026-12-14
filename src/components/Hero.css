@@ -412,6 +412,14 @@
   }
 }
 
+@media (max-width: 560px) {
+  .hero__badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    padding: 8px 13px;
+  }
+}
+
 /* -- scroll hint -------------------------------------------------------------------- */
 .hero__scroll {
   position: absolute;

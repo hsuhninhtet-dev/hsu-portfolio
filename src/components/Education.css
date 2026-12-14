@@ -17,6 +17,12 @@
   }
 }
 
+/* grid items may shrink below their min-content on narrow phones —
+   otherwise wide chips force the card past the viewport */
+.education__grid > * {
+  min-width: 0;
+}
+
 .edu-card {
   position: relative;
   display: flex;
@@ -126,6 +132,11 @@
 
 .edu-entry .chip {
   flex: none;
+  /* let chip text wrap inside education cards — nowrap chips force the
+     card wider than the viewport on small phones */
+  white-space: normal;
+  min-width: 0;
+  text-align: left;
 }
 
 .edu-entry__title {
