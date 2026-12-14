@@ -9,3 +9,9 @@ certificate-originals/
 
 # profile README workspace (separate repo)
 profile-repo/
+
+# local marketing assets & tools (do not publish)
+linkedin/
+LINKEDIN-CONTENT.md
+tools/
+*.webm
