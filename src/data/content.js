@@ -459,7 +459,6 @@ export const ui = {
   platformHighlights: 'Platform highlights',
   projectWord: 'Project',
   liveDemo: 'Live demo',
-  credentialHint: 'Credential IDs shown — add certificate links or scans in src/data/content.js.',
   footerText: 'built with ♥ and React.',
 };
 

@@ -440,7 +440,6 @@ export const ui = {
   platformHighlights: 'プラットフォームの特長',
   projectWord: 'プロジェクト',
   liveDemo: 'ライブデモを見る',
-  credentialHint: 'クレデンシャルIDを表示中 — 証明書リンクや画像は src/data/content.js に追加できます。',
   footerText: '♥ と React で作られました。',
 };
 

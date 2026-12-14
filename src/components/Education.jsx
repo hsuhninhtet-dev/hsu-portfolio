@@ -178,10 +178,6 @@ export default function Education() {
               })}
             </ul>
 
-            <p className="edu-card__foot">
-              <Icon name="info" size={14} />
-              {t.ui.credentialHint}
-            </p>
           </Reveal>
         </div>
       </div>

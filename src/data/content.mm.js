@@ -442,7 +442,6 @@ export const ui = {
   platformHighlights: 'Platform အထူးခြားချက်များ',
   projectWord: 'ပရောဂျက်',
   liveDemo: 'တိုက်ရိုက် စမ်းကြည့်ရန်',
-  credentialHint: 'Credential ID များ ပြသထားပါသည် — လက်မှတ် လင့်ခ်များ သို့မဟုတ် ပုံများကို src/data/content.js တွင် ထည့်နိုင်ပါသည်။',
   footerText: '♥ နှင့် React ဖြင့် တည်ဆောက်ထားပါသည်။',
 };
 
