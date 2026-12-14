@@ -6,3 +6,6 @@ Thumbs.db
 *.log
 npm-debug.log*
 certificate-originals/
+
+# profile README workspace (separate repo)
+profile-repo/
